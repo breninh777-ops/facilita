@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formatador ABNT</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6fb;
+      --panel: #ffffff;
+      --line: #d9e0ea;
+      --text: #111827;
+      --muted: #5b6475;
+      --brand: #1f6feb;
+      --brand-strong: #1658c7;
+      --chip: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #eef3fb 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px 24px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    form {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.05);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-2 { grid-column: span 2; }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 8px 0 6px;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #334155;
+      margin: 0 0 6px;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid #cfd6e4;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .muted {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid #cfd6e4;
+      border-radius: 999px;
+      background: var(--chip);
+      cursor: pointer;
+    }
+
+    .warn {
+      color: #b42318;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    button {
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--brand-strong); border-color: var(--brand-strong); }
+    button.secondary { background: #fff; color: #111827; border-color: #cfd6e4; }
+    button.secondary:hover { background: #f8fafc; }
+    .hidden { display: none; }
+
+    @media (max-width: 820px) {
+      .wrap { margin: 0 auto; padding: 12px; }
+      form { padding: 14px; border-radius: 12px; }
+      .grid { gap: 10px; }
+      .col-6, .col-4, .col-2 { grid-column: span 12; }
+      .row { flex-direction: column; }
+      .chip { width: 100%; justify-content: flex-start; }
+      .actions { flex-direction: column; }
+      button { width: 100%; }
+      textarea { min-height: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Gerar documento no padrão ABNT</h1>
+    <form action="/gerar" method="post" enctype="multipart/form-data">
+      <div class="grid">
+        <div class="col-12">
+          <div class="section-title">Dados do Trabalho</div>
+        </div>
+
+        <div class="col-6">
+          <label for="instituicao">Instituição</label>
+          <input id="instituicao" name="instituicao" type="text" required />
+        </div>
+        <div class="col-6">
+          <label for="curso">Curso</label>
+          <input id="curso" name="curso" type="text" required />
+        </div>
+        <div class="col-6">
+          <label for="autor">Autor</label>
+          <input id="autor" name="autor" type="text" required />
+        </div>
+        <div class="col-6">
+          <label for="titulo">Título</label>
+          <input id="titulo" name="titulo" type="text" required />
+        </div>
+        <div class="col-12">
+          <label for="subtitulo">Subtítulo (opcional)</label>
+          <input id="subtitulo" name="subtitulo" type="text" />
+        </div>
+        <div class="col-2">
+          <label for="cidade">Cidade</label>
+          <input id="cidade" name="cidade" type="text" required />
+        </div>
+        <div class="col-2">
+          <label for="ano">Ano</label>
+          <input id="ano" name="ano" type="text" required />
+        </div>
+
+        <div class="col-12">
+          <div class="section-title">Entrada do Conteúdo</div>
+          <div class="row" role="group" aria-label="Tipo de entrada">
+            <label class="chip"><input type="radio" name="entrada" value="texto" checked /> Texto</label>
+            <label class="chip"><input type="radio" name="entrada" value="docx" /> DOCX</label>
+            <label class="chip"><input type="radio" name="entrada" value="pdf" /> PDF</label>
+          </div>
+          <div class="muted">Se enviar PDF escaneado (imagem), o texto pode vir vazio.</div>
+        </div>
+
+        <div class="col-12" id="box-texto">
+          <div class="section-title">Texto</div>
+          <label for="introducao">Introdução</label>
+          <textarea id="introducao" name="introducao" placeholder="Escreva a introdução e separe os parágrafos com uma linha em branco (até 3 parágrafos)."></textarea>
+          <label for="desenvolvimento" style="margin-top: 10px;">Desenvolvimento</label>
+          <textarea id="desenvolvimento" name="desenvolvimento" placeholder="Escreva o desenvolvimento..."></textarea>
+          <label for="conclusao" style="margin-top: 10px;">Conclusão</label>
+          <textarea id="conclusao" name="conclusao" placeholder="Escreva a conclusão..."></textarea>
+        </div>
+
+        <div class="col-12 hidden" id="box-arquivo">
+          <label for="arquivo">Arquivo</label>
+          <input id="arquivo" name="arquivo" type="file" />
+        </div>
+
+        <div class="col-12">
+          <div class="section-title">Capa</div>
+          <label for="logo">Logo da instituição (opcional)</label>
+          <input id="logo" name="logo" type="file" accept="image/*" />
+          <div class="muted">Envie a logo da instituição sem fundo. Se enviar uma imagem, ela aparece centralizada no topo da capa.</div>
+        </div>
+
+        <div class="col-12">
+          <div class="section-title">Natureza do Trabalho</div>
+          <label for="folha_texto">Texto</label>
+          <textarea id="folha_texto" name="folha_texto" placeholder="Ex.: Trabalho apresentado para avaliação."></textarea>
+          <label for="folha_posicao" style="margin-top: 10px;">Posição do texto</label>
+          <select id="folha_posicao" name="folha_posicao">
+            <option value="centro" selected>Centralizado</option>
+            <option value="direita">No canto direito</option>
+          </select>
+          <div class="muted">Use o canto direito quando a instituição exigir a natureza do trabalho alinhada à direita dentro das margens ABNT.</div>
+        </div>
+
+        <div class="col-12">
+          <div class="section-title">Referências</div>
+          <label for="referencias">Uma por linha</label>
+          <textarea id="referencias" name="referencias" placeholder="Ex.: SOBRENOME, Prenome. Título. Local: Editora, ano."></textarea>
+        </div>
+
+        <div class="col-12">
+          <div class="section-title">Saída</div>
+          <div class="row" role="group" aria-label="Formato de saída">
+            <label class="chip"><input type="checkbox" name="saida_docx" value="1" checked /> DOCX</label>
+            <label class="chip">
+              <input type="checkbox" name="saida_pdf" value="1" checked />
+              PDF <span class="warn">sujeito a erros</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="secondary" type="reset">Limpar</button>
+        <button type="submit">Gerar</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const radios = Array.from(document.querySelectorAll('input[name="entrada"]'));
+    const boxTexto = document.getElementById('box-texto');
+    const boxArquivo = document.getElementById('box-arquivo');
+    const arquivo = document.getElementById('arquivo');
+
+    function syncEntrada() {
+      const v = (radios.find(r => r.checked) || {}).value || 'texto';
+      if (v === 'texto') {
+        boxTexto.classList.remove('hidden');
+        boxArquivo.classList.add('hidden');
+        arquivo.removeAttribute('required');
+        arquivo.value = '';
+      } else {
+        boxTexto.classList.add('hidden');
+        boxArquivo.classList.remove('hidden');
+        arquivo.setAttribute('required', 'required');
+        arquivo.setAttribute('accept', v === 'docx' ? '.docx' : '.pdf');
+      }
+    }
+
+    radios.forEach(r => r.addEventListener('change', syncEntrada));
+    syncEntrada();
+  </script>
+</body>
+</html>
